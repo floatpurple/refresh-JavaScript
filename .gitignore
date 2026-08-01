@@ -2,3 +2,4 @@
 .idea
 DropAndPullRefresh.iml
 jquery.js
+__pycache__/
