@@ -618,10 +618,17 @@ def main():
     sb3_path = os.path.join(out_dir, "深度优先搜索走迷宫.sb3")
 
     project_json = json.dumps(project, ensure_ascii=False)
+
+    # 用固定的时间戳打包，保证每次生成的 .sb3 一模一样（否则 git 里会出现无意义的改动）
+    def entry(name):
+        info = zipfile.ZipInfo(name, date_time=(1980, 1, 1, 0, 0, 0))
+        info.compress_type = zipfile.ZIP_DEFLATED
+        return info
+
     with zipfile.ZipFile(sb3_path, "w", zipfile.ZIP_DEFLATED) as z:
-        z.writestr("project.json", project_json)
+        z.writestr(entry("project.json"), project_json)
         for fname, data in asset_files:
-            z.writestr(fname, data)
+            z.writestr(entry(fname), data)
 
     print("已生成:", sb3_path)
     print("积木数量:", len(blocks))
